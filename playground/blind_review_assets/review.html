@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中文质感盲评</title>
+  <link rel="stylesheet" href="/review.css">
+  <script src="/review.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page-width">
+      <h1>中文质感盲评</h1>
+      <p>逐题阅读原文，按三个分项给每份答卷评分。两题填完后匿名提交。</p>
+    </div>
+  </header>
+  <main class="page-width">
+    <noscript><p class="notice">请启用 JavaScript 以切换题目和提交评分。</p></noscript>
+    <!-- 两道题共用一个表单和票号，提交时一次保存全部分项。 -->
+    <form id="ballot" novalidate>
+      <input type="hidden" name="packet_id" value="$packet_id">
+      <input type="hidden" name="ballot_id" value="$ballot_id">
+      <div class="tab-bar">
+        <div class="tabs" role="tablist" aria-label="评测题目">$tabs</div>
+        <output id="progress" aria-live="polite">0 / 6 份已评分</output>
+      </div>
+      $sections
+      <footer class="submit-bar">
+        <p id="status" role="status">完成全部 6 份答卷后提交。</p>
+        <button type="submit" id="submit">提交评分</button>
+      </footer>
+    </form>
+  </main>
+</body>
+</html>
